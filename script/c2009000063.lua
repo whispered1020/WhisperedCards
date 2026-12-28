@@ -51,7 +51,7 @@ function s.addcost(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return Duel.IsExistingMatchingCard(s.rmcostfilter,tp,LOCATION_GRAVE,0,1,nil) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TODECK)
 	local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(s.rmcostfilter),tp,LOCATION_GRAVE,0,1,1,nil)
-	Duel.SendtoDeck(g,REASON_COST)
+	Duel.SendtoDeck(g,tp,SEQ_DECKSHUFFLE,REASON_COST)
 end
 function s.addfilter(c,e,tp)
 	return c:IsSetCard(0x2045) and c:IsAbleToHand() and c:IsSpellTrap()
